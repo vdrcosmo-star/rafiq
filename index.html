@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-motion="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>رفيق — مساعد الوصول والاستقلالية</title>
+  <meta name="description" content="رفيق: أدوات الوصول للكفيف وضعيف البصر والأصم وضعيف السمع، والتواصل ومواعيد الدواء.">
+  <meta name="application-name" content="رفيق | RAFIQ">
+  <meta name="apple-mobile-web-app-title" content="رفيق">
+  <meta property="og:title" content="رفيق | RAFIQ — معك في كل خطوة">
+  <meta name="theme-color" content="#00746f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* تطبيق تفضيلات المستخدم قبل الرسم لتجنب الوميض */
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('sanad:prefs') || '{}');
+        var r = document.documentElement;
+        var t = p.theme || 'auto';
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        r.setAttribute('data-theme', t);
+        if (p.scale) r.style.setProperty('--fs', p.scale);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<!-- أيقونات SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V3.5a1.5 1.5 0 0 1 3 0V10m0 0V5a1.5 1.5 0 0 1 3 0v8m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.5-2.7L3 14.5a1.5 1.5 0 0 1 2.4-1.8L8 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5l-3 6M12 14.5l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#/home" aria-label="رفيق — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><img src="brand-symbol.png" width="44" height="44" alt=""></span>
+      <span class="brand-text"><strong>رفيق</strong><small>معك في كل خطوة</small></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="التنقل الرئيسي">
+      <a href="#/home" data-nav="home">الرئيسية</a>
+      <a href="#/sign" data-nav="sign">مترجم الإشارة</a>
+      <a href="#/access" data-nav="access">مساعد الوصول</a>
+
+      <a href="#/meds" data-nav="meds">مواعيد الدواء</a>
+    </nav>
+
+    <button type="button" class="btn btn-outline theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="تفعيل الوضع الداكن">
+      <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sun" width="24" height="24"/></svg>
+    </button>
+
+    <button type="button" class="btn btn-outline" id="open-settings" aria-label="إعدادات الوصول" aria-haspopup="dialog">
+      <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-access"/></svg>
+      <span>إعدادات الوصول</span>
+    </button>
+  </div>
+</header>
+
+<!-- تنبيهات عامة (تظهر في أي صفحة) -->
+<div id="global-alerts" class="global-alerts" aria-label="تنبيهات الأدوية"></div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<main id="main" tabindex="-1">
+  <noscript><div class="wrap"><p class="card">يحتاج هذا الموقع إلى تفعيل JavaScript ليعمل.</p></div></noscript>
+
+  <!-- ===================== الرئيسية ===================== -->
+  <section class="view" data-route="home" aria-labelledby="h-home">
+    <div class="wrap">
+      <div class="hero v4-hero"><div class="hero-copy">
+        <p class="eyebrow">RAFIQ · منصة إتاحة مجانية</p>
+        <h1 id="h-home" tabindex="-1">استقلالية أكبر.. <span class="grad">بلا حواجز</span></h1>
+        <p class="lead">أدوات عربية للتواصل والقراءة الصوتية والتنقل ومواعيد الدواء، مصمّمة لدعم الأشخاص ذوي الإعاقة. اختر الطريقة التي تناسبك، دون حساب.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#/access">ابدأ الآن</a>
+          <button class="btn btn-outline btn-lg" id="home-guide" type="button">استمع لدليل الاستخدام</button>
+        </div>
+      </div><div class="hero-art" aria-hidden="true"><img class="hero-logo" src="rafiq-logo.png" alt=""></div></div>
+      <div class="quick-access-panel" aria-label="اختصارات سهولة الاستخدام"><button type="button" class="btn" id="home-large">خط كبير وتباين عالٍ</button><button type="button" class="btn" id="home-settings">إعدادات الوصول</button><a class="btn" href="#/access" data-access-jump="voice">التحكم بالصوت</a></div><div id="connection-state" class="connection-state" role="status" hidden></div>
+      <div class="section-heading"><div><p class="eyebrow">مساحة للجميع</p><h2>كيف يمكننا مساعدتك اليوم؟</h2></div><button class="btn" id="open-tools" type="button" aria-haspopup="dialog">البحث عن أداة</button></div>
+      <div class="grid g-3 tools">
+        <a class="tool card" href="#/sign">
+          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-hand"/></svg></span>
+          <h3>مترجم الإشارة والتواصل</h3>
+          <p>اكتب أو انطق العربية، استخدم القاموس المرئي ومفردات التواصل، أو جرّب التعرف على حركات اليد.</p>
+          <span class="go">ابدأ الآن ←</span>
+        </a>
+        <a class="tool card" href="#/access">
+          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-access"/></svg></span>
+          <h3>مساعد الوصول والاستقلالية</h3><p>قراءة صوتية، إملاء مباشر، أوامر صوتية، وبطاقة تواصل للطوارئ.</p><span class="go">اختر أدواتك ←</span>
+        </a>
+        <a class="tool card" href="#/meds">
+          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-pill"/></svg></span>
+          <h3>مساعد مواعيد الدواء</h3>
+          <p>واجهة كبيرة وبسيطة تذكّرك بأدويتك بالصوت والإشعارات وتتابع التزامك الأسبوعي.</p>
+          <span class="go">ابدأ الآن ←</span>
+        </a>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow">اختصارات مباشرة</p><h2>ابدأ بالطريقة التي تناسبك</h2></div></div>
+      <div class="grid g-3 journey-grid">
+        <a class="card journey" href="#/access" data-access-jump="blind"><span class="journey-num" aria-hidden="true">01</span><h3>القراءة والاستماع</h3><p>للكفيف وضعيف البصر: قراءة النص والوقت والدواء.</p><span class="go">فتح القارئ الصوتي ←</span></a>
+        <a class="card journey" href="#/access" data-access-jump="deaf"><span class="journey-num" aria-hidden="true">02</span><h3>المحادثة دون صوت</h3><p>للأصم وضعيف السمع: نص مباشر وردود مسموعة.</p><span class="go">بدء المحادثة ←</span></a>
+        <a class="card journey" href="#/access" data-access-jump="emergency"><span class="journey-num" aria-hidden="true">03</span><h3>طلب المساعدة</h3><p>بطاقة تواصل كبيرة يمكن عرضها على الآخرين.</p><span class="go">فتح البطاقة ←</span></a>
+      </div>
+      <div class="home-utility card"><div><h2>رفيق معك على هاتفك</h2><p class="muted">يمكن تثبيت التطبيق في المتصفحات الداعمة، واستخدام الأدوات الأساسية دون إنترنت بعد تحميلها أول مرة.</p></div><button class="btn btn-primary" id="install-app" type="button">طريقة تثبيت التطبيق</button></div><p id="install-status" class="small muted" role="status"></p>
+
+      <div class="principles">
+        <h2>لماذا رفيق؟</h2>
+        <div class="grid g-3">
+          <div class="card"><h3>🔒 خصوصية أولًا</h3><p>لا حسابات في رفيق. بيانات الأدوية والكاميرا تعالج محليًا؛ المراجع الخارجية والإملاء الصوتي قد تتصل بخدمات أخرى.</p></div>
+          <div class="card"><h3>♿ متاح للجميع</h3><p>تباين عالٍ، تكبير للخط، تنقّل كامل بالكيبورد، ودعم أساسيات قارئات الشاشة.</p></div>
+          <div class="card"><h3>📱 على كل الأجهزة</h3><p>تصميم متجاوب يعمل بسلاسة على الموبايل والتابلت والكمبيوتر.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="view" data-route="access" aria-labelledby="h-access" hidden>
+    <div class="wrap access-hub">
+      <header class="page-head"><p class="eyebrow">إتاحة الوصول</p><h1 id="h-access" tabindex="-1">مساعد الوصول والاستقلالية</h1><p class="lead">اختر أدوات التواصل والقراءة التي تناسبك. لا يُطلب تحديد نوع الإعاقة.</p></header>
+      <div class="card"><h2>تهيئة الواجهة</h2><div class="row wrap-row"><button class="btn btn-primary" id="a-large">خط كبير وتباين عالٍ</button><button class="btn" id="a-normal">استعادة المظهر الافتراضي</button><button class="btn" id="a-settings">إعدادات الوصول</button></div><p class="small muted">تؤثر هذه الأزرار على المظهر فقط، ولا تغيّر تنبيهات الأدوية.</p></div>
+      <nav class="hub-links" aria-label="اختصارات أدوات الوصول"><a href="#/access" data-access-jump="blind">القراءة الصوتية</a><a href="#/access" data-access-jump="deaf">المحادثة</a><a href="#/access" data-access-jump="voice">الأوامر الصوتية</a><a href="#/access" data-access-jump="emergency">بطاقة المساعدة</a></nav><div class="grid g-2 access-grid">
+        <article class="card access-card" id="access-blind"><h2 tabindex="-1">القارئ الصوتي</h2><p>الصق أي نص أو اكتبه، ثم استمع إليه. يمكنك أيضًا فتح ملف نصي UTF-8.</p><label for="a-text">النص المراد قراءته</label><textarea id="a-text" rows="5" placeholder="اكتب أو الصق النص هنا"></textarea><label for="a-file">فتح ملف نصي</label><input id="a-file" type="file" accept=".txt,text/plain"><label for="a-rate">سرعة النطق</label><select id="a-rate"><option value="0.75">بطيء</option><option value="1" selected>طبيعي</option><option value="1.25">سريع</option><option value="1.5">أسرع</option></select><div class="row wrap-row"><button class="btn btn-primary" id="a-read">استمع للنص</button><button class="btn" id="a-stop">إيقاف</button><button class="btn" id="a-clock">اقرأ الوقت الآن</button><button class="btn" id="a-next">اقرأ الجرعة القادمة</button></div><p id="a-read-status" role="status" class="small muted"></p></article>
+        <article class="card access-card" id="access-deaf"><h2 tabindex="-1">محادثة مكتوبة مباشرة</h2><p>حوّل الكلام العربي إلى كتابة، أو اكتب ردًا ليقرأه الجهاز بصوت مسموع.</p><label for="a-lang">لغة التعرف</label><select id="a-lang"><option value="ar-EG">العربية المصرية</option><option value="ar-SA">العربية الفصحى (السعودية)</option><option value="en-US">English</option></select><div class="row wrap-row"><button class="btn btn-primary" id="a-listen">بدء الاستماع</button><button class="btn" id="a-listen-stop" disabled>إيقاف الاستماع</button></div><p id="a-listen-status" role="status" class="small muted">يتطلب إذن الميكروفون؛ قد يُرسل الصوت إلى مزود خدمة المتصفح.</p><label for="a-caption">الكلام المحوّل إلى نص (قابل للتصحيح)</label><textarea id="a-caption" rows="4" class="a-caption" placeholder="سيظهر الكلام هنا"></textarea><p id="a-interim" class="muted" aria-hidden="true"></p><label for="a-reply">اكتب ردك</label><textarea id="a-reply" rows="3" placeholder="مثال: من فضلك اكتب لي ما تريد قوله"></textarea><div class="row wrap-row"><button class="btn btn-primary" id="a-reply-speak">انطق الرد</button><button class="btn" id="a-copy">نسخ المحادثة</button><button class="btn" id="a-clear">مسح المحادثة</button><button class="btn" id="a-present">عرض بخط كبير</button><a class="btn" href="#/sign">قاموس الإشارة</a></div><p id="a-reply-status" role="status" class="small muted"></p><details class="quick-phrases"><summary>ردود سريعة جاهزة</summary><div class="phrase-grid" id="quick-phrases"></div></details></article>
+        <article class="card access-card" id="access-voice"><h2 tabindex="-1">التنقل بالأوامر الصوتية</h2><p>اضغط الزر ثم قل أمرًا واحدًا. لا يتم الاستماع في الخلفية.</p><div class="row wrap-row"><button class="btn btn-primary" id="a-command">استمع لأمر صوتي</button><button class="btn" id="a-command-stop" disabled>إيقاف</button></div><p class="small muted">الأوامر: الرئيسية، الوصول، الإشارة، الدواء، الوقت، الجرعة القادمة، اقرأ النص، توقف.</p><p id="a-command-status" role="status"></p></article>
+        <article class="card access-card" id="access-emergency"><h2 tabindex="-1">بطاقة التواصل والمساعدة</h2><p>اعرض بطاقة كبيرة للآخرين دون الحاجة إلى الكلام، واحتفظ بها اختياريًا على هذا الجهاز.</p><label for="a-message">رسالة المساعدة</label><textarea id="a-message" rows="3">من فضلك، أحتاج إلى مساعدتك. تواصل معي بطريقة واضحة ومناسبة.</textarea><label for="a-contact">هاتف شخص موثوق (اختياري)</label><input id="a-contact" type="tel" inputmode="tel" maxlength="25" placeholder="رقم الهاتف"><div class="row wrap-row"><button class="btn btn-primary" id="a-show-card">عرض البطاقة</button><button class="btn" id="a-save-card">حفظ محليًا</button><button class="btn" id="a-delete-card">حذف البيانات المحفوظة</button></div><p class="small muted" id="a-card-status" role="status">الحفظ اختياري. قد يرى مستخدمو الجهاز الآخرون البيانات المحفوظة.</p></article>
+        <article class="card access-card"><h2>تنبيهات مرئية واهتزاز</h2><p>عند حلول موعد الدواء تظهر بطاقة واضحة في كل أقسام الموقع. يمكن تفعيل نمط مرئي بارز دون وميض سريع.</p><label class="switch"><input type="checkbox" id="a-visual"><span>تنبيه مرئي بارز</span></label><div class="row wrap-row"><button class="btn" id="a-visual-test">تجربة التنبيه المرئي</button><button class="btn" id="a-vibrate-test">تجربة الاهتزاز</button><a class="btn btn-primary" href="#/meds">إعدادات الدواء والصوت</a></div><p id="a-visual-status" role="status" class="small muted">الاهتزاز والإشعارات حسب دعم الجهاز؛ لا تعتمد على الموقع وحده في المواعيد الحرجة.</p></article>
+      </div>
+      <div class="note" role="note">الأدوات مساعدة وليست بديلًا عن قارئ الشاشة أو مترجم الإشارة أو خدمات الطوارئ. دقة الإملاء والنطق تعتمد على المتصفح واللغة؛ راجع النص في المحادثات المهمة.</div>
+    </div>
+  </section>
+  <dialog id="a-card-dialog" aria-labelledby="a-card-title"><div class="dlg-body"><h2 id="a-card-title">أحتاج إلى التواصل</h2><p id="a-card-message" class="a-big-message"></p><p id="a-card-phone" class="a-big-message" dir="auto"></p><div class="row wrap-row"><a class="btn btn-primary" id="a-call" hidden>اتصل بالشخص الموثوق</a><button class="btn" id="a-card-speak">اقرأ البطاقة</button><button class="btn" id="a-card-close">إغلاق</button></div></div></dialog>
+
+  <!-- ===================== مترجم الإشارة ===================== -->
+  <section class="view" data-route="sign" aria-labelledby="h-sign" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">تواصل بلا حواجز</p>
+        <h1 id="h-sign" tabindex="-1">مترجم الإشارة والتواصل</h1>
+        <p class="lead">اختر طريقة التواصل المناسبة لك: نص وصوت إلى مراجع الإشارة، أو لوحة تواصل، أو تجربة الكاميرا.</p>
+      </header>
+
+
+
+      <div class="mode-switch" role="group" aria-label="طريقة التواصل">
+<button class="btn btn-primary" data-sign-mode="translate" aria-pressed="true">من العربية إلى الإشارة</button><button class="btn" data-sign-mode="board" aria-pressed="false">لوحة التواصل</button><button class="btn" data-sign-mode="camera" aria-pressed="false">الكاميرا التجريبية</button></div>
+<div id="sign-translate" class="card sign-panel">
+<h2>العربية إلى لغة الإشارة</h2><p class="muted">اكتب جملة أو استخدم الميكروفون. تُعرض الإشارات المطابقة من قاموسك المرئي. للكلمات غير المتاحة، يُعرض التهجّي بالأبجدية الإشارية العربية المصوّرة (وليس ترجمة المعنى).</p>
+<label for="sign-input">النص العربي</label><textarea id="sign-input" rows="4" maxlength="500" placeholder="مثال: أحتاج مساعدة، أين الصيدلية؟"></textarea>
+<div class="row wrap-row"><button class="btn btn-primary" id="sign-build">عرض المقاطع</button><button class="btn" id="sign-mic">🎙️ إملاء صوتي</button><button class="btn" id="sign-copy">نسخ النص</button><button class="btn btn-outline" id="sign-clear">مسح</button></div>
+<p class="small muted" id="sign-msg" role="status">الإملاء الصوتي يعتمد على دعم المتصفح، وقد يُعالج الصوت عبر مزود المتصفح.</p>
+<div id="sign-sequence" class="sequence" aria-live="polite"></div><div id="sign-player" hidden class="sign-player"><video id="sign-video" controls playsinline preload="metadata"></video><img id="sign-image" alt="" hidden><div id="sign-chart-letter" role="img" hidden></div><p id="sign-caption" role="status"></p><div class="row wrap-row"><button class="btn" id="sign-prev">السابق</button><button class="btn btn-primary" id="sign-next">التالي</button><label for="sign-speed">سرعة الفيديو</label><select id="sign-speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div></div>
+<div class="resource-grid"><a class="resource" href="https://atayafordeaf.com/alhaky" target="_blank" rel="noopener noreferrer"><strong>الحاكي – تحويل النص إلى إشارات</strong><span>افتح الأداة والصق النص؛ تعتمد على التهجئة الإشارية.</span></a><a class="resource" href="https://signdicv5.isharat.net/" target="_blank" rel="noopener noreferrer"><strong>المعجم الإشاري التعليمي الموحد</strong><span>مرجع للكلمات والمقاطع المرئية في مصر.</span></a><a class="resource" href="https://web.isharat.net/ar/playground-sign-language.html" target="_blank" rel="noopener noreferrer"><strong>إشارات – تجربة الترجمة</strong><span>مرجع خارجي للترجمة بمقاطع بشرية.</span></a><a class="resource" href="https://data.mendeley.com/datasets/y7pckrw6z2/1" target="_blank" rel="noopener noreferrer"><strong>مرجع الحروف العربية ArASL</strong><span>مجموعة بيانات وصور بحثية (CC BY 4.0).</span></a></div>
+<details class="dict-setup"><summary>إدارة القاموس المرئي وإضافة مقاطع موثقة</summary><p class="small">استورد ملف JSON يحتوي على كلمات أو عبارات وروابط HTTPS لمقاطع فيديو أو صور مصرح باستخدامها. يجب مراجعتها مع مختص لغة الإشارة قبل الاستعمال. تُحفظ الروابط محليًا، ولا يتضمن الموقع مقاطع منسوخة دون ترخيص.</p><label for="sign-import">استيراد القاموس</label><input type="file" id="sign-import" accept=".json,application/json"><div class="row wrap-row"><button class="btn" id="sign-template">تنزيل قالب JSON</button><button class="btn btn-outline" id="sign-reset-dict">حذف القاموس المستورد</button></div><p id="sign-dict-count" class="small muted" role="status"></p></details>
+<p class="small muted">صور التهجئة: <a href="https://commons.wikimedia.org/wiki/File:الأبجدية_العربية_بلغة_الإشارة_(Arabic_Alphabet_in_Sign_Language).jpg" target="_blank" rel="noopener noreferrer">ساندرا، Wikimedia Commons</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>؛ تُعرض أجزاء الصورة الأصلية عن طريق القص البصري. مرجع عام وليس اعتمادًا للهجة المصرية. تحميل الصور يحتاج الإنترنت.</p><div class="note">لا تُعد مطابقة الكلمات أو التهجئة ترجمة نحوية كاملة. في المواقف الطبية والطوارئ استخدم وسيلة تواصل موثوقة أو مترجمًا مؤهلًا.</div></div>
+<div id="sign-board" class="card sign-panel" hidden><h2>لوحة التواصل السريع</h2><p class="muted">عبارات عربية كبيرة للعرض والقراءة والنطق؛ هذه اللوحة ليست قاموس إشارات مصوّرة.</p><div class="field two"><div><label for="board-search">ابحث عن كلمة أو عبارة</label><input id="board-search" type="search" placeholder="مثال: ألم"></div><div><label for="board-cat">الفئة</label><select id="board-cat"></select></div></div><div id="board-display" class="board-display" tabindex="0" aria-live="polite">اختر عبارة</div><div class="row wrap-row"><button class="btn btn-primary" id="board-speak">🔊 انطق</button><button class="btn" id="board-copy">نسخ</button><button class="btn" id="board-translate">أرسل للترجمة</button></div><div id="board-grid" class="board-grid"></div></div>
+<div id="sign-camera" class="sign-panel" hidden>
+      <div class="note" role="note">
+        <strong>نسخة تجريبية:</strong> يتعرف النموذج الحالي على 8 أوضاع أصابع مربوطة بعبارات تجريبية، وليست إشارات مصرية معتمدة. لا يعتمد عليه لترجمة لغة الإشارة. الفيديو يعالج محليًا.
+      </div>
+
+      <div class="split">
+        <div class="card cam-card">
+          <div class="cam" id="cam">
+            <video id="video" playsinline muted aria-label="بث الكاميرا"></video>
+            <canvas id="overlay" aria-hidden="true"></canvas>
+            <div class="cam-ph" id="cam-ph">
+              <span class="cam-ph-ic" aria-hidden="true">📷</span>
+              <p>الكاميرا متوقفة</p>
+            </div>
+          </div>
+          <p class="status" id="cam-status" role="status">اضغط «تشغيل الكاميرا» للبدء.</p>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="cam-toggle">تشغيل الكاميرا</button>
+          </div>
+          <ul class="tips">
+            <li>اجلس في مكان مضاء وضع يدك على بُعد نحو نصف متر.</li>
+            <li>استخدم يدًا واحدة وأبقِ كفّك مواجهًا للكاميرا.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="h3">الإشارة الحالية</h2>
+          <div class="detected" aria-hidden="true">
+            <div class="detected-emoji" id="d-emoji">🖐️</div>
+            <div class="detected-word" id="d-word">ضع يدك أمام الكاميرا</div>
+            <div class="hold"><div class="hold-fill" id="d-fill"></div></div>
+          </div>
+
+          <h2 class="h3" id="sentence-label">الجملة</h2>
+          <div class="sentence" id="sentence" role="textbox" aria-readonly="true" aria-labelledby="sentence-label" aria-live="polite" tabindex="0" data-placeholder="ستظهر الكلمات هنا…"></div>
+          <div class="row wrap-row">
+            <button type="button" class="btn btn-primary" id="s-speak">🔊 انطق الجملة</button>
+            <button type="button" class="btn" id="s-back">⌫ احذف آخر كلمة</button>
+            <button type="button" class="btn" id="s-copy">📋 نسخ</button>
+            <button type="button" class="btn btn-outline" id="s-clear">مسح</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">أوضاع اليد التجريبية</h2>
+      <p class="muted">يمكنك أيضًا الضغط على أي بطاقة لإضافة الكلمة يدويًا، حتى بدون كاميرا.</p>
+      <div class="grid g-dict" id="dict"></div>
+</div>
+      <div class="story" data-story="sign"></div>
+    </div>
+  </section>
+
+  <!-- ===================== دليل الفرز ===================== -->
+  <section class="view" data-route="waste" aria-labelledby="h-waste" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">بيئة أنظف</p>
+        <h1 id="h-waste" tabindex="-1">دليل الفرز وإعادة التدوير</h1>
+        <p class="lead">اكتب اسم المخلّف أو اختر فئة، وسنخبرك أين تضعه، وكيف تجهّزه، وما الذي يمكنك صنعه به بدل رميه.</p>
+      </header>
+
+
+
+      <div class="card">
+        <div class="field">
+          <label for="w-q">ابحث عن مخلّف</label>
+          <input id="w-q" type="search" inputmode="search" autocomplete="off" placeholder="مثال: بطارية، زجاجة، ملابس…">
+        </div>
+        <div class="chips" role="group" aria-label="تصفية حسب الفئة" id="w-chips"></div>
+        <p class="muted small">ألوان وأسماء الحاويات إرشادية وتختلف من منطقة لأخرى؛ تأكد من نظام الجمع في حيّك.</p>
+      </div>
+
+      <p class="count" id="w-count" aria-live="polite"></p>
+      <div class="grid g-waste" id="w-grid"></div>
+
+      <div class="card quiz" id="quiz">
+        <h2 class="h3">🎯 تحدّي الفرز</h2>
+        <p id="q-item" class="quiz-item"></p>
+        <div class="grid g-quiz" id="q-opts" role="group" aria-label="اختر الحاوية الصحيحة"></div>
+        <p id="q-feedback" class="quiz-fb" role="status" aria-live="polite"></p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="q-next">سؤال جديد</button>
+          <span class="muted" id="q-score">النتيجة: 0 / 0</span>
+        </div>
+      </div>
+      <div class="story" data-story="waste"></div>
+    </div>
+  </section>
+
+  <!-- ===================== مواعيد الدواء ===================== -->
+  <section class="view" data-route="meds" aria-labelledby="h-meds" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">رعاية يومية</p>
+        <h1 id="h-meds" tabindex="-1">مساعد مواعيد الدواء</h1>
+        <p class="lead">أضف أدويتك ومواعيدها وسنذكّرك بصوت واضح وإشعار. الواجهة مصمّمة لتكون كبيرة وسهلة لكبار السن.</p>
+        <nav class="med-shortcuts" aria-label="اختصارات الدواء"><button type="button" class="btn btn-primary" id="med-add-jump">+ إضافة دواء</button><button type="button" class="btn" id="med-today-jump">جرعات اليوم</button><button type="button" class="btn" id="med-alert-jump">إعدادات المنبه</button></nav>
+      </header>
+
+
+
+      <div class="card next-card" id="next-card" aria-live="off"></div><div class="card timer-summary"><div><span class="muted small">الوقت المحلي الآن</span><strong id="med-clock" dir="ltr">--:--:--</strong></div><div><span class="muted small">الجرعة المجدولة التالية</span><strong id="med-countdown" dir="ltr">--:--:--</strong><span id="med-count-label" class="small muted"></span></div></div>
+
+      <div class="split">
+        <div>
+          <div class="card">
+            <div class="head-row">
+              <h2 class="h3" id="today-heading" tabindex="-1">جرعات اليوم</h2>
+              <span class="muted" id="today-date"></span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress" role="progressbar" aria-labelledby="prog-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><div class="progress-fill" id="prog-fill"></div></div>
+              <p id="prog-label" class="small"></p>
+            </div>
+            <ul class="doses" id="doses"></ul>
+          </div>
+
+          <div class="card">
+            <h2 class="h3">التزامك خلال آخر 7 أيام</h2>
+            <div class="bars" id="bars" role="img" aria-label="رسم بياني لنسبة الالتزام"></div>
+            <p class="small muted" id="bars-note"></p>
+          </div>
+        </div>
+
+        <div>
+          <form class="card" id="med-form" novalidate>
+            <h2 class="h3" id="form-title">إضافة دواء</h2>
+            <div class="field">
+              <label for="m-name">اسم الدواء</label>
+              <input id="m-name" type="text" autocomplete="off" required aria-describedby="m-err" placeholder="مثال: ميتفورمين">
+            </div>
+            <div class="field two">
+              <div>
+                <label for="m-dose">الجرعة</label>
+                <input id="m-dose" type="text" autocomplete="off" placeholder="مثال: قرص واحد">
+              </div>
+              <div>
+                <label for="m-kind">الشكل</label>
+                <select id="m-kind">
+                  <option value="💊">💊 أقراص / كبسولات</option>
+                  <option value="🧴">🧴 شراب</option>
+                  <option value="💉">💉 حقن</option>
+                  <option value="💧">💧 قطرة</option>
+                  <option value="🧪">🧪 كريم / مرهم</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-time">مواعيد التناول</label>
+              <div class="time-row">
+                <input id="m-time" type="time" aria-describedby="m-time-hint">
+                <button type="button" class="btn" id="m-add-time">+ أضف الموعد</button>
+              </div>
+              <p class="hint" id="m-time-hint">اختر الوقت ثم اضغط «أضف الموعد». يمكنك إضافة أكثر من موعد.</p>
+              <ul class="chips-list" id="m-times" aria-label="المواعيد المضافة"></ul>
+            </div>
+            <div class="field two">
+              <div>
+                <label for="m-food">مع الأكل؟</label>
+                <select id="m-food">
+                  <option value="any">في أي وقت</option>
+                  <option value="before">قبل الأكل</option>
+                  <option value="with">مع الأكل</option>
+                  <option value="after">بعد الأكل</option>
+                </select>
+              </div>
+              <div>
+                <label for="m-notes">ملاحظات</label>
+                <input id="m-notes" type="text" autocomplete="off" placeholder="اختياري">
+              </div>
+            </div>
+            <div class="field med-photo-field">
+              <label for="m-photo">صورة الدواء <span class="muted small">(اختياري)</span></label>
+              <div class="photo-actions"><button type="button" class="btn btn-primary" id="m-camera-open" aria-haspopup="dialog">📷 تصوير الدواء</button><label class="btn photo-picker" for="m-photo">اختيار صورة من الجهاز</label><input id="m-photo" class="visually-file" type="file" accept="image/*" aria-label="اختيار صورة الدواء من الجهاز" aria-describedby="m-photo-hint"><label class="btn photo-picker" for="m-native-camera">كاميرا الهاتف</label><input id="m-native-camera" class="visually-file" type="file" accept="image/*" capture="environment" aria-label="التقاط صورة بكاميرا الهاتف" aria-describedby="m-photo-hint"></div><p id="m-photo-status" class="small" role="status"></p>
+              <p class="hint" id="m-photo-hint">صوّر العبوة أو اختر صورة. تُحفظ محليًا في هذا المتصفح، ولا تُستخدم للتعرّف التلقائي على الدواء. تحقّق من الاسم والتركيز قبل الاستخدام.</p>
+              <div class="img-preview" id="m-photo-preview" hidden>
+                <img id="m-photo-img" alt="معاينة صورة الدواء">
+                <div class="img-preview-meta">
+                  <strong>معاينة الصورة</strong>
+                  <button type="button" class="btn btn-sm btn-outline" id="m-photo-remove">حذف الصورة</button>
+                </div>
+              </div>
+            </div>
+            <p class="error" id="m-err" role="alert"></p>
+            <div class="row wrap-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="m-submit">حفظ الدواء</button>
+              <button type="button" class="btn btn-outline" id="m-cancel" hidden>إلغاء التعديل</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <h2 class="h3" id="alarm-heading" tabindex="-1">التنبيهات</h2>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="t-voice"><span>نطق التنبيه بصوت عالٍ</span></label>
+              <label class="switch"><input type="checkbox" id="t-sound"><span>صوت تنبيه</span></label>
+            </div>
+            <div class="field two"><div><label for="t-repeat">الفاصل بين تكرار التنبيه</label><select id="t-repeat"><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select></div><div><label for="t-max">عدد التنبيهات التلقائية</label><select id="t-max"><option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="4">4 مرات</option></select></div></div><div class="field two"><div><label for="t-snooze">مدة التأجيل</label><select id="t-snooze"><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select></div><div><label for="t-volume">مستوى صوت التنبيه</label><input id="t-volume" type="range" min="10" max="100" step="5" value="85"><output id="t-volume-value" for="t-volume">85%</output></div></div><div class="field two"><div><label for="t-tone">نغمة المنبه</label><select id="t-tone"><option value="alarm">منبه واضح ومتكرر</option><option value="chime">جرس هادئ</option><option value="classic">رنين تقليدي</option></select></div><div><label for="t-duration">مدة الرنين في كل مرة</label><select id="t-duration"><option value="15">15 ثانية</option><option value="30">30 ثانية</option><option value="60">60 ثانية</option></select></div></div><label class="switch"><input type="checkbox" id="t-vibrate"><span>اهتزاز (إن كان الجهاز يدعمه)</span></label>
+            <div class="row wrap-row">
+              <button type="button" class="btn" id="n-perm">🔔 تفعيل إشعارات المتصفح</button>
+              <button type="button" class="btn btn-outline" id="n-test">🔊 جرّب التنبيه الآن</button>
+              <button type="button" class="btn btn-outline" id="n-stop" disabled>إيقاف الصوت</button>
+            </div>
+            <p class="small muted" id="audio-status" role="status">اضغط على «جرّب التنبيه الآن» لتفعيل الصوت واختبار مستوى صوت الجهاز.</p><p class="small muted" id="n-status"></p><div class="row wrap-row"><button class="btn btn-primary" id="n-calendar">📅 تصدير المواعيد للتقويم (.ics)</button></div><p class="small muted">استورد الملف في تطبيق التقويم وفعّل إشعاراته. كل موعد يتكرر يوميًا حتى تقوم بإيقافه. أعد ضبط الأحداث عند تعديل الأدوية لتجنب التكرار.</p>
+            <p class="small muted">التنبيهات داخل الموقع تحتاج بقاء الصفحة مفتوحة وقد تتأخر في الخلفية أو عند قفل الهاتف. استخدم تصدير التقويم لتذكير مستقل حسب تطبيق التقويم.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="h3">أدويتي</h2>
+            <ul class="med-list" id="med-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" role="note"><strong>تنبيه طبي:</strong> هذه الأداة للتذكير فقط وليست بديلًا عن استشارة الطبيب أو الصيدلي.</div>
+      <div class="story" data-story="meds"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>رفيق — مساعد الوصول والاستقلالية. لا حسابات. الإملاء الصوتي قد يستخدم خدمة المتصفح الخارجية.</p><a href="#/waste">أدوات إضافية: دليل الفرز وإعادة التدوير</a>
+  </div>
+</footer>
+
+<!-- شريط تنقل الموبايل -->
+<nav class="nav-bottom" aria-label="التنقل السريع">
+  <a href="#/home" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>الرئيسية</span></a>
+  <a href="#/sign" data-nav="sign"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span>الإشارة</span></a>
+  <a href="#/access" data-nav="access"><svg class="ic" aria-hidden="true"><use href="#i-access"/></svg><span>الوصول</span></a>
+
+  <a href="#/meds" data-nav="meds"><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg><span>الدواء</span></a>
+</nav>
+
+<dialog id="med-camera-dialog" aria-labelledby="med-camera-title"><div class="dlg-body"><div class="head-row"><h2 id="med-camera-title">تصوير الدواء</h2><button class="btn" type="button" id="m-camera-close">إغلاق الكاميرا</button></div><p>ضع العبوة أمام الكاميرا بحيث يظهر الاسم والتركيز. لا يتم التسجيل أو رفع الصور إلى خادم.</p><video id="m-camera-video" autoplay muted playsinline aria-label="معاينة الكاميرا"></video><p id="m-camera-status" role="status" aria-live="polite"></p><div class="row wrap-row"><button class="btn btn-primary" id="m-camera-shot" type="button" disabled>التقاط الصورة</button><button class="btn" id="m-camera-fallback" type="button">استخدام كاميرا الهاتف</button></div></div></dialog>
+<dialog id="tool-finder" aria-labelledby="finder-title"><div class="dlg-body"><div class="head-row"><h2 id="finder-title">ابحث عن أداة</h2><button class="btn" id="finder-close">إغلاق</button></div><label for="finder-input">اسم الأداة أو وظيفتها</label><input type="search" id="finder-input" placeholder="مثال: قراءة، دواء، محادثة"><div id="finder-results" class="finder-results"></div><p id="finder-count" role="status" class="small muted"></p></div></dialog>
+<dialog id="present-dialog" aria-labelledby="present-title"><div class="dlg-body"><div class="head-row"><h2 id="present-title">رسالة للتواصل</h2><button class="btn" id="present-close">إغلاق</button></div><p id="present-text" dir="auto"></p></div></dialog>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- لوحة إعدادات الوصول -->
+<dialog id="settings" aria-labelledby="set-title">
+  <div class="dlg-body">
+    <div class="head-row">
+      <h2 id="set-title" class="h3">إعدادات الوصول</h2>
+      <button type="button" class="btn btn-sm" id="close-settings" aria-label="إغلاق الإعدادات">✕ إغلاق</button>
+    </div>
+
+    <fieldset>
+      <legend>المظهر</legend>
+      <div class="radio-row">
+        <label class="radio"><input type="radio" name="theme" value="auto"><span>تلقائي</span></label>
+        <label class="radio"><input type="radio" name="theme" value="light"><span>فاتح</span></label>
+        <label class="radio"><input type="radio" name="theme" value="dark"><span>داكن</span></label>
+        <label class="radio"><input type="radio" name="theme" value="contrast"><span>تباين عالٍ</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>حجم الخط: <span id="scale-val">100%</span></legend>
+      <div class="row wrap-row">
+        <button type="button" class="btn" id="f-dec" aria-label="تصغير الخط">أ−</button>
+        <button type="button" class="btn" id="f-reset">الافتراضي</button>
+        <button type="button" class="btn" id="f-inc" aria-label="تكبير الخط">أ+</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>الحركة</legend>
+      <label class="switch"><input type="checkbox" id="t-motion"><span>تقليل الحركة والانتقالات</span></label>
+    </fieldset>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+<script src="sign.js"></script>
+<script src="access.js"></script>
+<script src="polish.js"></script>
+</body>
+</html>
